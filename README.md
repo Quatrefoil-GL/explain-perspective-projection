@@ -3,6 +3,10 @@ Explain perspective projection
 
 Demo: http://r.tiye.me/Quatrefoil-GL/explain-perspective-projection/
 
+### Calcit 0.53.0 使用说明
+
+请配对 Calcit 和 `@calcit/procs` 0.53.0，重新安装依赖并构建。Quatrefoil 升级至 0.3.13，菜单状态兼容和热更新 HUD 保持。默认场景仍然偏小，见 [#6](https://github.com/Quatrefoil-GL/explain-perspective-projection/issues/6)；VR 和移动设备未验收。
+
 ### 使用者影响
 
 配对正式 **Calcit CLI / @calcit/procs 0.45.1**。完整正式图使用 Quatrefoil **0.3.9**、
