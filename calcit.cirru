@@ -388,7 +388,7 @@
               true @*menu-open?
             , &unit
           :examples $ []
-          :schema $ quote $ Fn Action Payload (-> Unit) (:generics Action Payload) (:features :state)
+          :schema $ quote $ Fn Action Payload (-> Unit) (:generics Action Payload) (:features :state) (:open :decode)
         'main! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn main! ()
             when dev? (load-console-formatter!) (println "|Run in dev mode")
@@ -418,7 +418,7 @@
           :schema $ quote respo.dom/DomElement
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! ()
-            if (non-nil? build-errors) (hud! |error build-errors)
+            if (js-present? build-errors) (hud! |error build-errors)
               do (hud! |ok~ nil) (clear-cache!) (clear-control-loop!) (handle-control-events) (respo/clear-cache!) (remove-watch! *menu-open? :changes)
                 add-watch! *menu-open? :changes $ fn (store prev) (render-app!)
                 render-app!
@@ -475,7 +475,7 @@
                   , 'Bool
               , visible?
           :examples $ []
-          :schema $ quote $ Fn Bool (List Tag) State (-> Bool) (:generics State)
+          :schema $ quote $ Fn Bool (List Tag) State (-> Bool) (:generics State) (:open :decode)
           :tests $ []
             %{} 'TestEntry (:name |preserves-legacy-menu-updates)
               :code $ quote $ do
