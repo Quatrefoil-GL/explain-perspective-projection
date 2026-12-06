@@ -391,7 +391,7 @@
           :schema $ quote $ Fn Action Payload (-> Unit) (:generics Action Payload) (:features :state) (:open :decode)
         'main! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn main! ()
-            when dev? (load-console-formatter!) (println "|Run in dev mode")
+            when dev? (calcit.js/load-console-formatter!) (println "|Run in dev mode")
             set-perspective-camera! $ {} (:fov 45)
               :aspect $ / (js-ffi.contract/expect-number |window.innerWidth js/window.innerWidth) (js-ffi.contract/expect-number |window.innerHeight js/window.innerHeight)
               :near 0.1
@@ -403,7 +403,7 @@
               init-renderer! canvas-el $ {} $ :background 0x110022
             render-app!
             add-watch! *menu-open? :changes $ fn (store prev) (render-app!)
-            set! js/window.onkeydown handle-key-event
+            calcit.js/set! js/window.onkeydown handle-key-event
             render-control!
             handle-control-events
             init-controls!
@@ -422,7 +422,7 @@
               do (hud! |ok~ nil) (clear-cache!) (clear-control-loop!) (handle-control-events) (respo/clear-cache!) (remove-watch! *menu-open? :changes)
                 add-watch! *menu-open? :changes $ fn (store prev) (render-app!)
                 render-app!
-                set! js/window.onkeydown handle-key-event
+                calcit.js/set! js/window.onkeydown handle-key-event
                 println "|Code updated."
             , &unit
           :examples $ []

@@ -3,9 +3,9 @@ Explain perspective projection
 
 Demo: http://r.tiye.me/Quatrefoil-GL/explain-perspective-projection/
 
-### Calcit 0.60.1 使用说明
+### Calcit 0.61.0 使用说明
 
-请配对 Calcit 和 `@calcit/procs` 0.60.1，重新安装依赖并构建。依赖版本、菜单状态兼容和热更新 HUD 保持。
+请配对 Calcit 和 `@calcit/procs` 0.61.0，重新安装依赖并构建。依赖版本、菜单状态兼容和热更新 HUD 保持。
 
 ### Calcit 0.58.2 使用说明
 
