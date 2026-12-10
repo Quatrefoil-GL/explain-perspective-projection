@@ -107,12 +107,22 @@
                 :position $ [] -40 0 0
                 :material $ {} (:kind :mesh-lambert) (:color 0x808080) (:opacity 0.6)
                 :event $ {} $ :click
-                  fn (e d!) (d! :demo nil)
+                  fn (e d!)
+                    hint-fn $ Fn JsObject
+                      Fn Tag Nil (-> Unit) (:features :state)
+                      -> Unit
+                      :features :state
+                    d! :demo nil
               sphere $ {} (:radius 8)
                 :position $ [] 10 0 0
                 :material $ {} (:kind :mesh-lambert) (:opacity 0.6) (:color 0x9050c0)
                 :event $ {} $ :click
-                  fn (e d!) (d! :canvas nil)
+                  fn (e d!)
+                    hint-fn $ Fn JsObject
+                      Fn Tag Nil (-> Unit) (:features :state)
+                      -> Unit
+                      :features :state
+                    d! :canvas nil
               group ({})
                 text $ {} (:text |Quatrefoil) (:size 4) (:height 2)
                   :position $ [] -30 0 20
@@ -121,7 +131,12 @@
                 :position $ [] -10 20 0
                 :material $ {} (:kind :mesh-basic) (:color 0xffff55) (:opacity 0.8) (:transparent true)
                 :event $ {} $ :click
-                  fn (e d!) (d! :canvas nil)
+                  fn (e d!)
+                    hint-fn $ Fn JsObject
+                      Fn Tag Nil (-> Unit) (:features :state)
+                      -> Unit
+                      :features :state
+                    d! :canvas nil
               point-light $ {} (:color 0xffff55) (:intensity 2) (:distance 200)
                 :position $ [] -10 20 0
           :examples $ []
