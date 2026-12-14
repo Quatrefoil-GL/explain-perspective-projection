@@ -396,7 +396,7 @@
               :near 0.1
               :far 1000
               :position $ [] 0 0 100
-            (js-cast inject-tree-methods (Fn (-> Unit)))
+            (js-cast inject_tree_methods (Fn (-> Unit)))
             let
                 canvas-el $ js/document.querySelector |canvas
               if (js-present? canvas-el)
