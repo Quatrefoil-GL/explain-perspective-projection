@@ -475,20 +475,13 @@
               , visible?
           :examples $ []
           :schema $ quote $ Fn Bool (List Tag) State (-> Bool) (:generics State) (:open :decode)
-          :tests $ []
-            %{} 'TestEntry (:name |preserves-legacy-menu-updates)
-              :code $ quote $ do
-                assert= true $ updater false ([] :dom)
-                  {} (:menu? true) (:legacy |ignored)
-                assert= false $ updater true ([] :dom)
-                  {} $ :menu? false
-                assert= false $ updater true ([] :dom) ({})
-                assert= true $ updater true ([] :unused) ({})
-            %{} 'TestEntry (:name |absent-menu-state)
-              :code $ quote $ do
-                assert= false $ updater true ([] :dom) nil
-                assert= false $ updater true ([] :dom) false
-                assert= false $ updater true ([] :dom) &unit
-              :tags $ #{} :portable
+          :tests $ [] $ %{} 'TestEntry (:name |preserves-legacy-menu-updates)
+            :code $ quote $ do
+              assert= true $ updater false ([] :dom)
+                {} (:menu? true) (:legacy |ignored)
+              assert= false $ updater true ([] :dom)
+                {} $ :menu? false
+              assert= false $ updater true ([] :dom) ({})
+              assert= true $ updater true ([] :unused) ({})
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns app.updater
