@@ -36,7 +36,8 @@
           :code $ quote $ defn calc-unit-y-axis (p)
             let[] (a b c) p $ v-scale
               [] (* -1 a b) (sum-squares a c) (* -1 b c)
-              / 1 $ sqrt $ sum-squares (* a b) (sum-squares a c) (* b c)
+              / 1 $ sqrt $ sum-squares (* a b) (sum-squares a c)
+                Some $ * b c
           :examples $ []
           :schema $ quote $ Fn (Tuple Number Number Number)
             -> $ Tuple Number Number Number
@@ -107,12 +108,12 @@
                 :position $ [] -40 0 0
                 :material $ {} (:kind :mesh-lambert) (:color 0x808080) (:opacity 0.6)
                 :event $ {} $ :click
-                  quatrefoil.schema/EventHandler :click $ fn (e d!) (d! :demo nil)
+                  quatrefoil.schema/EventHandler :click $ fn (e d!) (d! :demo false)
               sphere $ {} (:radius 8)
                 :position $ [] 10 0 0
                 :material $ {} (:kind :mesh-lambert) (:opacity 0.6) (:color 0x9050c0)
                 :event $ {} $ :click
-                  quatrefoil.schema/EventHandler :click $ fn (e d!) (d! :canvas nil)
+                  quatrefoil.schema/EventHandler :click $ fn (e d!) (d! :canvas false)
               group ({})
                 text $ {} (:text |Quatrefoil) (:size 4) (:height 2)
                   :position $ [] -30 0 20
@@ -121,7 +122,7 @@
                 :position $ [] -10 20 0
                 :material $ {} (:kind :mesh-basic) (:color 0xffff55) (:opacity 0.8) (:transparent true)
                 :event $ {} $ :click
-                  quatrefoil.schema/EventHandler :click $ fn (e d!) (d! :canvas nil)
+                  quatrefoil.schema/EventHandler :click $ fn (e d!) (d! :canvas false)
               point-light $ {} (:color 0xffff55) (:intensity 2) (:distance 200)
                 :position $ [] -10 20 0
           :examples $ []
@@ -243,10 +244,13 @@
           :examples $ []
           :schema $ quote $ Map Tag MaterialValue
         'sum-squares $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn sum-squares (& xs)
-            -> xs (map square) (reduce 0 &+)
+          :code $ quote $ defn sum-squares (a b c)
+            + (square a) (square b)
+              match c
+                (:some v) (square v)
+                (:none) 0
           :examples $ []
-          :schema $ quote $ Fn (& Number) (-> Number)
+          :schema $ quote $ Fn Number Number (Option Number) (-> Number)
         'transform-3d $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn transform-3d (point look-distance s)
             let[] (x y z) point $ let[] (a b c) look-distance $ let
@@ -309,7 +313,7 @@
                 [] $ [] 0 $ a
                   {} (:inner-text |Menu) (:class-name css/link)
                     :on-click $ fn (e d!)
-                      hint-fn $ Fn respo.schema/RespoEvent
+                      fn-type $ Fn respo.schema/RespoEvent
                         Fn NavOp $ -> Unit
                         -> Unit
                       d! $ NavOp :menu $ not menu?
@@ -337,11 +341,12 @@
           :schema $ quote String
         'load-content $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defmacro load-content (file)
-            read-file $ str |docs/ file
+            let
+                p $ str |docs/ file
+              quasiquote $ include-text ~p
           :examples $ []
-          :schema $ quote $ Macro (Expr String)
+          :schema $ quote $ Macro Syntax
             -> $ Expr String
-            :capabilities :fs-read
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns app.comp.nav
           :require (respo-ui.core :as ui)
@@ -385,9 +390,10 @@
                       , state
                   _ @*menu-open?
               true @*menu-open?
+            render-app!
             , &unit
           :examples $ []
-          :schema $ quote $ Fn Action Payload (-> Unit) (:generics Action Payload) (:features :state) (:open :decode)
+          :schema $ quote $ Fn Action Payload (-> Unit) (:generics Action Payload) (:features :io :js-ffi :state) (:open :decode)
         'main! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn main! ()
             when dev? (calcit.js/load-console-formatter!) (println "|Run in dev mode")
@@ -403,7 +409,6 @@
                 init-renderer! canvas-el $ {} $ :background 0x110022
                 raise |Missing-canvas-element
             render-app!
-            add-watch! *menu-open? :changes $ fn (store prev) (render-app!)
             calcit.js/set! js/window.onkeydown handle-key-event
             render-control!
             handle-control-events
@@ -422,11 +427,7 @@
             let
                 hud-fn $ js-cast hud! $ Fn String (JsNullish JsObject) (-> Unit)
               if (js-present? build-errors) (hud-fn |error build-errors)
-                do (hud-fn |ok~ nil) (clear-cache!) (clear-control-loop!) (handle-control-events) (respo/clear-cache!) (remove-watch! *menu-open? :changes)
-                  add-watch! *menu-open? :changes $ fn (store prev) (render-app!)
-                  render-app!
-                  calcit.js/set! js/window.onkeydown handle-key-event
-                  println "|Code updated."
+                do (hud-fn |ok~ nil) (clear-cache!) (clear-control-loop!) (handle-control-events) (respo/clear-cache!) (render-app!) (calcit.js/set! js/window.onkeydown handle-key-event) (println "|Code updated.")
             , &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
@@ -435,10 +436,10 @@
             render-canvas! (comp-container) dispatch!
             respo/render! mount-target (comp-nav @*menu-open?)
               fn (op)
-                hint-fn $ Fn app.comp.nav/NavOp $ -> Unit
+                fn-type $ Fn app.comp.nav/NavOp (-> Unit) (:features :io :js-ffi :state)
                 match op $
                   :menu visible?
-                  reset! *menu-open? visible?
+                  do (reset! *menu-open? visible?) (render-app!)
                 , &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
