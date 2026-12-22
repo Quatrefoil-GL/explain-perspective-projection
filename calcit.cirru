@@ -3,8 +3,7 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |app
   :entries $ {} $ :default
-    {} (:description |) (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
-      :feature-policy $ {}
+    {} (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
       :modules $ [] |touch-control/ |quatrefoil/ |respo.calcit/ |respo-ui.calcit/ |respo-markdown.calcit/ |quaternion/
       :type-slots $ {} $ :dispatch-op 'app.comp.nav/NavOp
   :files $ {}
@@ -13,35 +12,31 @@
         'MaterialValue $ %{} 'CodeEntry
           :doc "|本示例材质常量的实际值域：种类 Tag、颜色/透明度/线宽 Number、布尔开关；不代表库的全部材质 API。"
           :code $ quote $ defunion MaterialValue Tag Number Bool
-          :examples $ []
           :schema $ quote UnionDef
-        'Projection $ %{} 'CodeEntry (:doc |)
+        'Projection $ %{} 'CodeEntry
           :code $ quote $ defstruct Projection
             :p0 $ Tuple Number Number Number
             :scale Number
             :shadow $ List Number
             :x Number
             :y Number
-          :examples $ []
           :schema $ quote StructDef
-        'calc-unit-x-axis $ %{} 'CodeEntry (:doc |)
+        'calc-unit-x-axis $ %{} 'CodeEntry
           :code $ quote $ defn calc-unit-x-axis (p)
             let[] (a b c) p $ v-scale
               [] (negate c) 0 a
               / 1 $ sqrt $ sum-squares a c
-          :examples $ []
           :schema $ quote $ Fn (Tuple Number Number Number)
             -> $ Tuple Number Number Number
-        'calc-unit-y-axis $ %{} 'CodeEntry (:doc |)
+        'calc-unit-y-axis $ %{} 'CodeEntry
           :code $ quote $ defn calc-unit-y-axis (p)
             let[] (a b c) p $ v-scale
               [] (* -1 a b) (sum-squares a c) (* -1 b c)
               / 1 $ sqrt $ sum-squares (* a b) (sum-squares a c)
                 Some $ * b c
-          :examples $ []
           :schema $ quote $ Fn (Tuple Number Number Number)
             -> $ Tuple Number Number Number
-        'comp-axis $ %{} 'CodeEntry (:doc |)
+        'comp-axis $ %{} 'CodeEntry
           :code $ quote $ defn comp-axis ()
             line-segments $ {}
               :segments $ []
@@ -49,9 +44,8 @@
                 [] ([] 0 -100 0) ([] 0 100 0)
                 [] ([] 0 0 -100) ([] 0 0 100)
               :material style-line
-          :examples $ []
           :schema $ quote $ Fn (-> quatrefoil.schema/Shape)
-        'comp-container $ %{} 'CodeEntry (:doc |)
+        'comp-container $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-container ()
             let
                 look-distance $ assert-type ([] 20 30 -60) (Tuple Number Number Number)
@@ -99,9 +93,8 @@
                     :position $ [] 20 40 50
                   ; point-light $ {} (:color 0xffffff) (:intensity 2) (:distance 200)
                     :position $ [] 0 60 0
-          :examples $ []
           :schema $ quote $ Fn (-> quatrefoil.schema/Component)
-        'comp-demo $ %{} 'CodeEntry (:doc |)
+        'comp-demo $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-demo ()
             group ({})
               box $ {} (:width 16) (:height 4) (:depth 6)
@@ -125,9 +118,8 @@
                   quatrefoil.schema/EventHandler :click $ fn (e d!) (d! :canvas false)
               point-light $ {} (:color 0xffff55) (:intensity 2) (:distance 200)
                 :position $ [] -10 20 0
-          :examples $ []
           :schema $ quote $ Fn (-> quatrefoil.schema/Component) (:features :io :state)
-        'comp-grid $ %{} 'CodeEntry (:doc |)
+        'comp-grid $ %{} 'CodeEntry
           :code $ quote $ defn comp-grid (look-distance screen-x screen-y)
             let
                 gap 20
@@ -168,9 +160,8 @@
                       v+ (v-scale screen-y 18) (v-scale screen-x 32)
                       v+ (v-scale screen-y 18) (v-scale screen-x -32)
                   :material $ {} (:kind :line-basic) (:color 0xaaaa88) (:opacity 0.9) (:transparent true)
-          :examples $ []
           :schema $ quote $ Fn (Tuple Number Number Number) (Tuple Number Number Number) (Tuple Number Number Number) (-> quatrefoil.schema/Shape)
-        'comp-point-explain $ %{} 'CodeEntry (:doc |)
+        'comp-point-explain $ %{} 'CodeEntry
           :code $ quote $ defn comp-point-explain (idx pro look-distance screen-x screen-y s)
             let
                 point-on-screen $ let[] (x y) (:shadow pro)
@@ -217,41 +208,34 @@
                   mesh-line $ {}
                     :points $ [] point-on-screen screen-near
                     :material style-bold-line
-          :examples $ []
           :schema $ quote $ Fn Number Projection (Tuple Number Number Number) (Tuple Number Number Number) (Tuple Number Number Number) Number (-> quatrefoil.schema/Shape)
-        'point-label $ %{} 'CodeEntry (:doc |)
+        'point-label $ %{} 'CodeEntry
           :code $ quote $ defn point-label (t idx)
             if (> idx 0) (str t "| " idx) t
-          :examples $ []
           :schema $ quote $ Fn String Number (-> String)
-        'square $ %{} 'CodeEntry (:doc |)
+        'square $ %{} 'CodeEntry
           :code $ quote $ defn square (x) (pow x 2)
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'style-bold-line $ %{} 'CodeEntry (:doc |)
+        'style-bold-line $ %{} 'CodeEntry
           :code $ quote $ def style-bold-line
             {} (:kind :mesh-line) (:color 0xaaaaff) (:transparent true) (:opacity 0.6) (:depthTest true) (:lineWidth 0.3)
-          :examples $ []
           :schema $ quote $ Map Tag MaterialValue
-        'style-line $ %{} 'CodeEntry (:doc |)
+        'style-line $ %{} 'CodeEntry
           :code $ quote $ def style-line
             {} (:kind :line-basic) (:color 0x5555aa) (:opacity 0.9) (:transparent true)
-          :examples $ []
           :schema $ quote $ Map Tag MaterialValue
-        'style-point $ %{} 'CodeEntry (:doc |)
+        'style-point $ %{} 'CodeEntry
           :code $ quote $ def style-point
             {} (:kind :mesh-lambert) (:color 0x808080) (:opacity 0.9)
-          :examples $ []
           :schema $ quote $ Map Tag MaterialValue
-        'sum-squares $ %{} 'CodeEntry (:doc |)
+        'sum-squares $ %{} 'CodeEntry
           :code $ quote $ defn sum-squares (a b c)
             + (square a) (square b)
               match c
                 (:some v) (square v)
                 (:none) 0
-          :examples $ []
           :schema $ quote $ Fn Number Number (Option Number) (-> Number)
-        'transform-3d $ %{} 'CodeEntry (:doc |)
+        'transform-3d $ %{} 'CodeEntry
           :code $ quote $ defn transform-3d (point look-distance s)
             let[] (x y z) point $ let[] (a b c) look-distance $ let
                 r $ /
@@ -275,37 +259,32 @@
                   sqrt $ sum-squares a c
                 z' $ negate r
               Projection :p0 point :scale r :shadow ([] x' y' z') :x x' :y y'
-          :examples $ []
           :schema $ quote $ Fn (Tuple Number Number Number) (Tuple Number Number Number) Number (-> Projection)
-        'v+ $ %{} 'CodeEntry (:doc |)
+        'v+ $ %{} 'CodeEntry
           :code $ quote $ defn v+ (p q)
             let[] (x y z) p $ let[] (a b c) q $ match
               qv/v+ (qv/v3 x y z) (qv/v3 a b c)
               (:v3 u v w) ([] u v w)
-          :examples $ []
           :schema $ quote $ Fn (Tuple Number Number Number) (Tuple Number Number Number)
             -> $ Tuple Number Number Number
-        'v-scale $ %{} 'CodeEntry (:doc |)
+        'v-scale $ %{} 'CodeEntry
           :code $ quote $ defn v-scale (point n)
             let[] (x y z) point $ match
               qv/v-scale (qv/v3 x y z) n
               (:v3 a b c) ([] a b c)
-          :examples $ []
           :schema $ quote $ Fn (Tuple Number Number Number) Number
             -> $ Tuple Number Number Number
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.comp.container
-          :require
-            quatrefoil.alias :refer $ group box sphere point-light ambient-light perspective-camera scene text line line-segments mesh-line
-            quatrefoil.core :refer $ defcomp >>
-            quaternion.vector :as qv
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.comp.container $ :require
+          quatrefoil.alias :refer $ group box sphere point-light ambient-light perspective-camera scene text line line-segments mesh-line
+          quatrefoil.core :refer $ defcomp >>
+          quaternion.vector :as qv
     'app.comp.nav $ %{} 'FileEntry
       :defs $ {}
-        'NavOp $ %{} 'CodeEntry (:doc |)
+        'NavOp $ %{} 'CodeEntry
           :code $ quote $ defenum NavOp (:menu Bool)
-          :examples $ []
           :schema $ quote EnumDef
-        'comp-nav $ %{} 'CodeEntry (:doc |)
+        'comp-nav $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-nav (menu?)
             respo.core/list->
               {} $ :class-name $ str css/global "| " css-nav
@@ -325,53 +304,46 @@
                     comp-md-block (load-content |explain.md) ({})
                     space-y 120
                   []
-          :examples $ []
           :schema $ quote $ Fn Bool (-> respo.schema/Component) (:features :state)
-        'css-nav $ %{} 'CodeEntry (:doc |)
+        'css-nav $ %{} 'CodeEntry
           :code $ quote $ defstyle css-nav
             {} $ |$0 $ {} (:color :white) (:position :absolute) (:top 0) (:left 0)
-          :examples $ []
           :schema $ quote String
-        'css-pop-menu $ %{} 'CodeEntry (:doc |)
+        'css-pop-menu $ %{} 'CodeEntry
           :code $ quote $ defstyle css-pop-menu
             {} $ |$0 $ {} (:max-height |90vh) (:border-radius |6px) (:padding "|8px 8px") (:z-index 900) (:position :fixed) (:left 8) (:top 32) (:overflow :auto)
               :color $ hsl 0 0 30
               :background-color $ hsl 0 0 100 $ Some 0.9
-          :examples $ []
           :schema $ quote String
-        'load-content $ %{} 'CodeEntry (:doc |)
+        'load-content $ %{} 'CodeEntry
           :code $ quote $ defmacro load-content (file)
             let
                 p $ str |docs/ file
               quasiquote $ include-text ~p
-          :examples $ []
           :schema $ quote $ Macro Syntax
             -> $ Expr String
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.comp.nav
-          :require (respo-ui.core :as ui)
-            respo-ui.core :refer $ hsl
-            respo.core :refer $ defcomp div a
-            respo.css :refer $ defstyle
-            respo.comp.space :refer $ space-y
-            respo-ui.css :as css
-            respo-md.comp.md :refer $ comp-md-block
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.comp.nav $ :require (respo-ui.core :as ui)
+          respo-ui.core :refer $ hsl
+          respo.core :refer $ defcomp div a
+          respo.css :refer $ defstyle
+          respo.comp.space :refer $ space-y
+          respo-ui.css :as css
+          respo-md.comp.md :refer $ comp-md-block
     'app.config $ %{} 'FileEntry
       :defs $ {} $ 'dev?
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ def dev?
             = |dev $ .unwrap-or (get-env |mode) |release
-          :examples $ []
           :schema $ quote Bool
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.config
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.config
     'app.main $ %{} 'FileEntry
       :defs $ {}
-        '*menu-open? $ %{} 'CodeEntry (:doc |)
+        '*menu-open? $ %{} 'CodeEntry
           :code $ quote $ defref *menu-open? false
-          :examples $ []
           :schema $ quote $ Ref Bool
-        'dispatch! $ %{} 'CodeEntry (:doc |)
+        'dispatch! $ %{} 'CodeEntry
           :code $ quote $ defn dispatch! (op data)
             reset! *menu-open? $ cond
                 list? op
@@ -392,9 +364,8 @@
               true @*menu-open?
             render-app!
             , &unit
-          :examples $ []
           :schema $ quote $ Fn Action Payload (-> Unit) (:generics Action Payload) (:features :io :js-ffi :state) (:open :decode)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! ()
             when dev? (calcit.js/load-console-formatter!) (println "|Run in dev mode")
             set-perspective-camera! $ {} (:fov 45)
@@ -415,23 +386,20 @@
             init-controls!
             println "|App started!"
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'mount-target $ %{} 'CodeEntry (:doc |)
+        'mount-target $ %{} 'CodeEntry
           :code $ quote $ def mount-target
             .unwrap $ respo.ffi.browser/query-selector |.page
-          :examples $ []
           :schema $ quote respo.dom/DomElement
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! ()
             let
                 hud-fn $ js-cast hud! $ Fn String (JsNullish JsObject) (-> Unit)
               if (js-present? build-errors) (hud-fn |error build-errors)
                 do (hud-fn |ok~ nil) (clear-cache!) (clear-control-loop!) (handle-control-events) (respo/clear-cache!) (render-app!) (calcit.js/set! js/window.onkeydown handle-key-event) (println "|Code updated.")
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'render-app! $ %{} 'CodeEntry (:doc |)
+        'render-app! $ %{} 'CodeEntry
           :code $ quote $ defn render-app! ()
             render-canvas! (comp-container) dispatch!
             respo/render! mount-target (comp-nav @*menu-open?)
@@ -441,27 +409,25 @@
                   :menu visible?
                   do (reset! *menu-open? visible?) (render-app!)
                 , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.main
-          :require
-            quatrefoil.core :refer $ render-canvas! init-controls! *global-tree clear-cache! init-renderer! handle-key-event handle-control-events
-            app.comp.container :refer $ comp-container
-            app.updater :refer $ updater
-            |three :as THREE
-            touch-control.core :refer $ render-control! start-control-loop! clear-control-loop!
-            |bottom-tip :default hud!
-            |./calcit.build-errors :default build-errors
-            app.config :refer $ dev?
-            quatrefoil.dsl.object3d-dom :refer $ set-perspective-camera!
-            respo.core :as respo
-            respo.core :refer $ defcomp defeffect <> div button textarea span input
-            app.comp.nav :refer $ comp-nav
-            |@quatrefoil/utils :refer $ inject_tree_methods
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.main $ :require
+          quatrefoil.core :refer $ render-canvas! init-controls! *global-tree clear-cache! init-renderer! handle-key-event handle-control-events
+          app.comp.container :refer $ comp-container
+          app.updater :refer $ updater
+          |three :as THREE
+          touch-control.core :refer $ render-control! start-control-loop! clear-control-loop!
+          |bottom-tip :default hud!
+          |./calcit.build-errors :default build-errors
+          app.config :refer $ dev?
+          quatrefoil.dsl.object3d-dom :refer $ set-perspective-camera!
+          respo.core :as respo
+          respo.core :refer $ defcomp defeffect <> div button textarea span input
+          app.comp.nav :refer $ comp-nav
+          |@quatrefoil/utils :refer $ inject_tree_methods
     'app.updater $ %{} 'FileEntry
       :defs $ {} $ 'updater
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ defn updater (visible? cursor state)
             if
               = cursor $ [] :dom
@@ -473,7 +439,6 @@
                   (:some v) (decode-map-as v 'Bool)
                   (:none) false
               , visible?
-          :examples $ []
           :schema $ quote $ Fn Bool (List Tag) State (-> Bool) (:generics State) (:open :decode)
           :tests $ []
             %{} 'TestEntry (:name |preserves-legacy-menu-updates)
@@ -490,5 +455,5 @@
                 assert= false $ updater true ([] :dom) false
                 assert= false $ updater true ([] :dom) &unit
               :tags $ #{} :portable
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.updater
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.updater
